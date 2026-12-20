@@ -9,83 +9,15 @@
 <meta property="og:description" content="Times-tables practice kids ask to play. Free, no ads, nothing collected. iPad and iPhone.">
 <meta property="og:image" content="https://mememathfacts.com/img/ipad-06-rotty-attack.jpg">
 <meta name="apple-itunes-app" content="app-id=6845802444">
-<link rel="icon" href="img/favicon.png">
-<style>
-  :root {
-    --sky: #3b82f6; --sky-deep: #1e4fb8; --grass: #4cb944; --grass-deep: #2f8a2a;
-    --zombie: #7c4dbd; --ink: #16213e; --muted: #4a5878; --card: #ffffff; --soft: #eef4ff;
-    --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--round); color: var(--ink); background: #fff; line-height: 1.5; }
-  a { color: var(--sky-deep); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-
-  header.hero { background: linear-gradient(180deg, #5b9dff 0%, #3b82f6 60%, #2f6fe0 100%); color: #fff; overflow: hidden; position: relative; }
-  header.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--grass); border-top: 6px solid #6fd166; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding: 56px 22px 90px; }
-  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .brand img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-  .brand span { font-weight: 800; font-size: 20px; letter-spacing: .2px; }
-  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; margin: 0 0 16px; font-weight: 900; letter-spacing: -.5px; text-wrap: balance; }
-  .lede { font-size: 19px; max-width: 34em; margin: 0 0 26px; color: #eaf2ff; text-wrap: pretty; }
-  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--grass); color: #fff; text-decoration: none; font-weight: 800; font-size: 19px; padding: 15px 26px; border-radius: 16px; box-shadow: 0 5px 0 var(--grass-deep); transition: transform .08s ease, box-shadow .08s ease; }
-  .cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--grass-deep); }
-  .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .cta svg { width: 22px; height: 22px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 0; padding: 0; list-style: none; font-weight: 700; font-size: 15px; color: #fff; }
-  .facts li::before { content: "✓ "; color: #b6f5ad; }
-  .phone { justify-self: center; width: min(300px, 78vw); aspect-ratio: 9 / 16; border-radius: 38px; background: #0d1322; padding: 10px; box-shadow: 0 24px 50px rgba(6, 22, 70, .45); position: relative; z-index: 1; }
-  .phone video { width: 100%; height: 100%; border-radius: 29px; object-fit: cover; display: block; background: #222; }
-
-  section { padding: 70px 0; }
-  h2 { font-size: clamp(27px, 3.4vw, 36px); margin: 0 0 12px; font-weight: 900; letter-spacing: -.3px; text-wrap: balance; }
-  .sub { color: var(--muted); font-size: 18px; max-width: 40em; margin: 0 0 36px; text-wrap: pretty; }
-
-  .steps { display: grid; gap: 34px; }
-  .step { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
-  .step:nth-child(even) .shot { order: 2; }
-  .shot img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 10px 30px rgba(22, 33, 62, .16); display: block; }
-  .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--zombie); color: #fff; font-weight: 900; margin-bottom: 10px; }
-  .step h3 { font-size: 24px; margin: 0 0 8px; font-weight: 800; }
-  .step p { margin: 0; color: var(--muted); font-size: 17px; text-wrap: pretty; }
-
-  .grown { background: var(--soft); }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: 0 2px 0 rgba(22,33,62,.06); }
-  .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
-  .card p { margin: 0; color: var(--muted); font-size: 16px; }
-
-  .faq details { border-bottom: 1px solid #e3e9f5; padding: 16px 0; }
-  .faq summary { cursor: pointer; font-weight: 800; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--sky-deep); font-weight: 900; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq p { color: var(--muted); margin: 10px 0 0; font-size: 17px; }
-
-  .closing { text-align: center; background: linear-gradient(180deg, #fff, #eaf8e8); }
-  .closing img { width: 84px; height: 84px; border-radius: 20px; margin-bottom: 14px; }
-  footer { background: #0f1a33; color: #b7c3dd; font-size: 15px; padding: 28px 0 34px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
-  footer a { color: #fff; }
-
-  @media (max-width: 820px) {
-    .hero-grid { grid-template-columns: 1fr; padding-top: 38px; gap: 34px; text-align: left; }
-    .step { grid-template-columns: 1fr; gap: 16px; }
-    .step:nth-child(even) .shot { order: 0; }
-    .cards { grid-template-columns: 1fr; }
-    section { padding: 52px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
-</style>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="brand"><img src="img/icon.png" alt="" width="64" height="64"><span>Meme Math Facts</span></div>
+      <div class="brand"><img src="/img/icon.png" alt="" width="64" height="64"><span>Meme Math Facts</span></div>
       <h1>Times-tables practice kids actually ask to play.</h1>
       <p class="lede">Five minutes a day that finds your child's shaky facts, shows <em>why</em> when they miss one, and turns practice into zaps for a goofy zombie defense game.</p>
       <a class="cta" href="https://apps.apple.com/app/apple-store/id6845802444?pt=120482578&amp;ct=website&amp;mt=8">
@@ -95,7 +27,7 @@
       <ul class="facts"><li>iPad &amp; iPhone</li><li>No ads</li><li>No accounts</li><li>Nothing collected</li></ul>
     </div>
     <div class="phone">
-      <video src="img/demo.mp4" poster="img/demo-poster.jpg" autoplay muted loop playsinline aria-label="A short demo: answering a fact, the hint card after a miss, the results screen, and a zombie wave"></video>
+      <video src="/img/demo.mp4" poster="/img/demo-poster.jpg" autoplay muted loop playsinline aria-label="A short demo: answering a fact, the hint card after a miss, the results screen, and a zombie wave"></video>
     </div>
   </div>
 </header>
@@ -107,15 +39,15 @@
     <p class="sub">Built by a parent whose kid dreaded flash cards. The game is the reward for practicing, never a distraction from it.</p>
     <div class="steps">
       <div class="step">
-        <div class="shot"><img src="img/ipad-03-hint.jpg" alt="A missed fact: the app shows 6 × 8 = 48 with a tip and a picture of 6 rows of 8 blocks" loading="lazy" width="1400" height="1050"></div>
+        <div class="shot"><img src="/img/ipad-03-hint.jpg" alt="A missed fact: the app shows 6 × 8 = 48 with a tip and a picture of 6 rows of 8 blocks" loading="lazy" width="1400" height="1050"></div>
         <div><span class="num">1</span><h3>Practice the facts that need it</h3><p>A short starting check finds what your child already knows. Each day's run spends its time on the shaky facts and brings misses back until they stick. Get one wrong and the app shows the answer with a strategy and a picture to count, not just a red X.</p></div>
       </div>
       <div class="step">
-        <div class="shot"><img src="img/ipad-06-rotty-attack.jpg" alt="Rotty Attack: cartoon zombies, some on balloons, walk toward a brain on a block island guarded by towers" loading="lazy" width="1400" height="1050"></div>
+        <div class="shot"><img src="/img/ipad-06-rotty-attack.jpg" alt="Rotty Attack: cartoon zombies, some on balloons, walk toward a brain on a block island guarded by towers" loading="lazy" width="1400" height="1050"></div>
         <div><span class="num">2</span><h3>Earn zaps, save the brain</h3><p>Finishing practice earns zaps and coins. Kids build a base, then tap zombies away before they reach the brain. Towers help, but Rotty, the boss zombie, can only be stopped by zaps earned from math.</p></div>
       </div>
       <div class="step">
-        <div class="shot"><img src="img/ipad-07-dashboard.jpg" alt="The grown-ups dashboard: a child's practice days, speed and the facts that need work" loading="lazy" width="1400" height="1050"></div>
+        <div class="shot"><img src="/img/ipad-07-dashboard.jpg" alt="The grown-ups dashboard: a child's practice days, speed and the facts that need work" loading="lazy" width="1400" height="1050"></div>
         <div><span class="num">3</span><h3>See what's sticking</h3><p>A grown-ups area behind a PIN shows which facts need work, how much faster your child is getting, and lets you pick the signs, packs and run length. Several kids can share one device.</p></div>
       </div>
     </div>
@@ -141,13 +73,13 @@
     <details><summary>Is it really free?</summary><p>Yes. No ads and no in-app purchases. Coins for the games are earned only by practicing.</p></details>
     <details><summary>What does the "meme" part mean?</summary><p>Goofy, kid-safe brain-rot humor: Rotty the zombie and his Rotlets are after your brain, and only fast math can save it.</p></details>
     <details><summary>I forgot the parent PIN.</summary><p>If you connected your phone, reset it from your phone. Otherwise, deleting and reinstalling the app resets it, which also clears the kids' progress on that device.</p></details>
-    <details><summary>How do I send feedback or report a bug?</summary><p>In the app, open the grown-ups area, tap the gear, then "Send feedback". It opens an email draft with the app version and device filled in, and nothing about your child.</p></details>
+    <details><summary>How do I send feedback or report a bug?</summary><p>In the app, open the grown-ups area, tap the gear, then "Send feedback". It opens an email draft with the app version and device filled in, and nothing about your child. Or write to <a href="mailto:hello@mememathfacts.com">hello@mememathfacts.com</a>.</p></details>
   </div>
 </section>
 
 <section class="closing">
   <div class="wrap">
-    <img src="img/icon.png" alt="" width="84" height="84">
+    <img src="/img/icon.png" alt="" width="84" height="84">
     <h2>Five minutes a day. Fewer flash-card fights.</h2>
     <p class="sub" style="margin: 0 auto 26px;">For iPad and iPhone.</p>
     <a class="cta" href="https://apps.apple.com/app/apple-store/id6845802444?pt=120482578&amp;ct=website&amp;mt=8">Get it free on the App Store</a>
@@ -158,7 +90,7 @@
 <footer>
   <div class="wrap">
     <span>Meme Math Facts · made by a parent</span>
-    <span><a href="https://gist.github.com/madmax304/ce358033ac3b2273bf4954ed8f42051c">Privacy policy &amp; support</a></span>
+    <span><a href="/support/">Support</a> · <a href="https://gist.github.com/madmax304/ce358033ac3b2273bf4954ed8f42051c">Privacy policy</a></span>
   </div>
 </footer>
 
